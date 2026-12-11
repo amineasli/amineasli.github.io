@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Behavior Parameterization Helps You Write Adaptable Code for Changing Requirements — amine asli // notes
+  </title>
+  <meta name="description"
+    content="How behavior parameterization and Java's Predicate functional interface help you write clean, adaptable code that copes with changing requirements.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Site Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav sticky-top">
+    <div class="container py-3 d-flex justify-content-between align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none">
+        <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+        <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+        <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </a>
+
+      <nav class="d-flex gap-1 gap-md-2 align-items-center">
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="page.html" class="nav-link">About</a>
+        <a href="https://github.com/amineasli" target="_blank" rel="noopener"
+          class="nav-link d-none d-sm-inline-block">GitHub</a>
+        <a href="index.html" class="tag-link ms-2 d-none d-md-inline-block">
+          <i class="bi bi-arrow-left"></i> All Articles
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Post Body Layout -->
+  <div class="container my-5">
+    <div class="row g-5">
+
+      <!-- Primary Reading Column -->
+      <main class="col-lg-8">
+
+        <header class="mb-4 pb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
+          <div class="d-flex gap-2 align-items-center mb-2" style="font-size: 0.8rem; color: var(--text-muted);">
+            <time datetime="2026-04-23">April 23, 2026</time>
+            <span>&bull;</span>
+            <span>4 min read</span>
+            <span>&bull;</span>
+            <span class="text-white">Java &amp; Clean Architecture</span>
+          </div>
+
+          <h1 class="display-6 fw-bold text-white mb-3">
+            How Behavior Parameterization Helps You Write Adaptable Code for Changing Requirements
+          </h1>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="index.html?topic=java" class="tag-link">#java</a>
+            <a href="index.html?topic=design-patterns" class="tag-link">#design-patterns</a>
+            <a href="index.html?topic=clean-architecture" class="tag-link">#clean-architecture</a>
+            <a href="index.html?topic=functional-programming" class="tag-link">#functional-programming</a>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <p class="lead" style="color: #ffffff; font-size: 1.05rem;">
+            As software engineers, no matter what we do, user requirements will always change. The real challenge is
+            writing code that adapts without becoming messy.
+          </p>
+
+          <p>
+            For example, imagine an application designed to help a librarian manage inventory. At first, the librarian
+            may want a feature to find all books by the same genre. But the next day, he might say, "I also want to find
+            all books priced under $20." Two days later, the librarian comes back with another request: "It would be
+            nice to find all books by the same genre that are also priced under $20."
+          </p>
+
+          <p>
+            The question is: how can you cope with these constantly changing requirements? Ideally, you'd like to
+            implement new features quickly, easily, and in a maintainable way.
+          </p>
+
+          <p>
+            Let's walk through an example and progressively improve it to make our code more flexible and maintainable.
+          </p>
+
+          <!-- Section 1 -->
+          <h2 id="first-iteration" class="h4 text-white mt-5 mb-3">First Iteration: Filtering Horror Books</h2>
+
+          <p>
+            In the context of a library-inventory application, you have to implement a function to filter horror books
+            from a list. Sounds easy, right?
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FilterHorrorBooks.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">enum</span> <span class="typ">Genre</span> { SCI_FI, FANTASY, ROMANCE, THRILLER, HORROR }
+
+<span class="kwd">public static</span> <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; <span class="fn">filterHorrorBooks</span>(<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; inventory) {
+    <span class="kwd">var</span> result = <span class="kwd">new</span> <span class="typ">ArrayList</span>&lt;<span class="typ">Book</span>&gt;();
+    <span class="kwd">for</span> (<span class="typ">Book</span> book : inventory) {
+        <span class="kwd">if</span> (<span class="typ">Genre</span>.HORROR.<span class="fn">equals</span>(book.<span class="fn">getGenre</span>())) {
+            result.<span class="fn">add</span>(book);
+        }
+    }
+    <span class="kwd">return</span> result;
+}</code></pre>
+          </div>
+
+          <p>
+            At first glance, this looks fine. But imagine now the librarian changes his mind and wants to also filter
+            science fiction books. What can you do? A naive solution could be to duplicate your method and rename it
+            <code>filterSciFiBooks</code> and change the <code>if</code> condition. However, this approach doesn't cope
+            well with the changes.
+          </p>
+
+          <!-- Section 2 -->
+          <h2 id="second-iteration" class="h4 text-white mt-5 mb-3">Second Iteration: Parameterize the Genre</h2>
+
+          <p>
+            To parameterize the genre and be more flexible to changes, what you could do is add a parameter to your
+            method:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FilterByGenre.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre
+              class="code-body"><code><span class="kwd">public static</span> <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; <span class="fn">filterBooksByGenre</span>(<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; inventory, <span class="typ">Genre</span> genre) {
+    <span class="kwd">var</span> result = <span class="kwd">new</span> <span class="typ">ArrayList</span>&lt;<span class="typ">Book</span>&gt;();
+    <span class="kwd">for</span> (<span class="typ">Book</span> book : inventory) {
+        <span class="kwd">if</span> (genre.<span class="fn">equals</span>(book.<span class="fn">getGenre</span>())) {
+            result.<span class="fn">add</span>(book);
+        }
+    }
+    <span class="kwd">return</span> result;
+}
+
+<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; horrorBooks = <span class="fn">filterBooksByGenre</span>(inventory, <span class="typ">Genre</span>.HORROR);
+<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; sciFiBooks = <span class="fn">filterBooksByGenre</span>(inventory, <span class="typ">Genre</span>.SCI_FI);</code></pre>
+          </div>
+
+          <p>
+            Seems simple, right? Let's complicate the matter a bit. The librarian comes back to you and asks you to
+            filter books by price (less than $20).
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FilterByPrice.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">public static</span> <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; <span class="fn">filterBooksByPrice</span>(<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; inventory, <span class="kwd">double</span> price) {
+    <span class="kwd">var</span> result = <span class="kwd">new</span> <span class="typ">ArrayList</span>&lt;<span class="typ">Book</span>&gt;();
+    <span class="kwd">for</span> (<span class="typ">Book</span> book : inventory) {
+        <span class="kwd">if</span> (book.<span class="fn">getPrice</span>() &lt; price) {
+            result.<span class="fn">add</span>(book);
+        }
+    }
+    <span class="kwd">return</span> result;
+}</code></pre>
+          </div>
+
+          <p>
+            This is somewhat disappointing because it breaks the DRY (don't repeat yourself) principle of software
+            engineering, because you have to duplicate most of the implementation for traversing the inventory and
+            applying the filtering criteria on each book.
+          </p>
+
+          <!-- Section 3 -->
+          <h2 id="third-iteration" class="h4 text-white mt-5 mb-3">Third Iteration: Filtering with Every Possible
+            Attribute</h2>
+
+          <p>
+            An ugly attempt to merge all attributes might be as follows:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FilterAllAttributes.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">public static</span> <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; <span class="fn">filterBooks</span>(<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; inventory, <span class="typ">Genre</span> genre,
+        <span class="kwd">double</span> price, <span class="kwd">boolean</span> flag) {
+    <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; result = <span class="kwd">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
+    <span class="kwd">for</span> (<span class="typ">Book</span> book : inventory) {
+        <span class="kwd">if</span> ((flag &amp;&amp; book.<span class="fn">getGenre</span>().<span class="fn">equals</span>(genre)) ||
+            (!flag &amp;&amp; book.<span class="fn">getPrice</span>() &lt; price)) {
+            result.<span class="fn">add</span>(book);
+        }
+    }
+    <span class="kwd">return</span> result;
+}
+
+<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; horrorBooks = <span class="fn">filterBooks</span>(inventory, <span class="typ">Genre</span>.HORROR, <span class="num">0</span>, <span class="kwd">true</span>);
+<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; cheapBooks = <span class="fn">filterBooks</span>(inventory, <span class="kwd">null</span>, <span class="num">20</span>, <span class="kwd">false</span>);
+<span class="com">//...</span></code></pre>
+          </div>
+
+          <p>
+            This solution is extremely bad. First, the client code looks terrible. What do <code>true</code> and
+            <code>false</code> mean? In addition, this solution doesn't cope well with changing requirements. What if
+            the librarian asks to filter with more attributes?
+          </p>
+
+          <!-- Section 4 -->
+          <h2 id="fourth-iteration" class="h4 text-white mt-5 mb-3">Fourth Iteration: Use Behavior Parameterization</h2>
+
+          <p>
+            You saw in the previous section that you need a better way than adding lots of parameters to cope with
+            changing requirements. Let's find out a better level of abstraction: behavior parameterization.
+          </p>
+
+          <div class="callout">
+            <strong class="text-white">Core Idea &mdash; Behavior Parameterization:</strong><br>
+            Instead of writing a method that does one fixed thing, you make it flexible by letting the caller decide how
+            it should behave.
+          </div>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>BehaviorParameterization.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre
+              class="code-body"><code><span class="kwd">public static</span> <span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; <span class="fn">filterBooks</span>(<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; inventory, <span class="typ">Predicate</span>&lt;<span class="typ">Book</span>&gt; p) {
+    <span class="kwd">var</span> result = <span class="kwd">new</span> <span class="typ">ArrayList</span>&lt;<span class="typ">Book</span>&gt;();
+    <span class="kwd">for</span> (<span class="typ">Book</span> book : inventory) {
+        <span class="kwd">if</span> (p.<span class="fn">test</span>(book)) {
+            result.<span class="fn">add</span>(book);
+        }
+    }
+    <span class="kwd">return</span> result;
+}
+
+<span class="typ">List</span>&lt;<span class="typ">Book</span>&gt; result = <span class="fn">filterBooks</span>(inventory, (<span class="typ">Book</span> book) -&gt; <span class="typ">Genre</span>.HORROR.<span class="fn">equals</span>(book.<span class="fn">getGenre</span>()));</code></pre>
+          </div>
+
+          <p>
+            A <code>Predicate</code> is a simple "functional interface" that takes an object and returns
+            <code>true</code> or <code>false</code>. It is used to define custom filtering logic.
+          </p>
+
+          <p>
+            The interface contains one abstract method, <code>test(T t)</code>, which evaluates the given input against
+            a condition.
+          </p>
+
+          <p>
+            You have to admit this code looks a lot cleaner than our previous attempts!
+          </p>
+
+          <!-- Section 5 -->
+          <h2 id="conclusion" class="h4 text-white mt-5 mb-3">Conclusion</h2>
+
+          <p>
+            Behavior parameterization allows you to pass behavior (logic) as a parameter instead of hardcoding it inside
+            methods.
+          </p>
+
+          <p>
+            This makes your code more flexible, reusable, and easier to extend when requirements change.
+          </p>
+        </article>
+
+        <!-- Previous / Next Post Navigation -->
+        <nav class="card-panel p-3 my-5 d-flex justify-content-between align-items-center" style="font-size: 0.85rem;">
+          <a href="stop-using-exceptions-validation-use-notification-pattern.html">&larr; The Notification Pattern</a>
+          <a href="stop-hardcoding-business-logic-build-custom-rules-engine.html">Build a Custom Rules Engine &rarr;</a>
+        </nav>
+
+        <!-- Author Signature Card -->
+        <div class="card-panel p-4">
+          <div class="fw-bold text-white mb-1">Amine Asli</div>
+          <p style="color: var(--text-main); font-size: 0.88rem; margin: 0;">
+            Full-Stack Engineer &amp; systems enthusiast writing about Java, clean architecture, microservices, and
+            low-latency systems.
+          </p>
+        </div>
+
+      </main>
+
+      <!-- Sticky Table of Contents & Actions -->
+      <aside class="col-lg-4 d-none d-lg-block">
+        <div class="sticky-top" style="top: 5.5rem;">
+
+          <div class="card-panel p-3 mb-4">
+            <div class="fw-bold mb-3 text-white" style="font-size: 0.8rem;">Contents</div>
+            <nav class="d-flex flex-column gap-1">
+              <a href="#first-iteration" class="toc-item active">1. Filtering Horror Books</a>
+              <a href="#second-iteration" class="toc-item">2. Parameterize the Genre</a>
+              <a href="#third-iteration" class="toc-item">3. Filtering Every Attribute</a>
+              <a href="#fourth-iteration" class="toc-item">4. Behavior Parameterization</a>
+              <a href="#conclusion" class="toc-item">5. Conclusion</a>
+            </nav>
+          </div>
+
+          <div class="card-panel p-3">
+            <div class="fw-bold mb-2 text-white" style="font-size: 0.8rem;">Article Actions</div>
+            <div class="d-flex flex-column gap-2" style="font-size: 0.8rem;">
+              <a href="javascript:window.print()" class="text-white text-decoration-none">
+                <i class="bi bi-printer"></i> Print Clean Text
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-4">
+
+        <div class="col-lg-5 col-md-6">
+          <div class="d-flex align-items-center text-white text-decoration-none mb-3">
+            <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+            <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+            <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+            <span class="brand-cursor" aria-hidden="true"></span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 380px;" class="mb-3">
+            Independent notes on systems programming, microarchitecture, low-latency networking, and software
+            craftsmanship.
+          </p>
+          <div style="color: var(--text-muted); font-size: 0.8rem;">
+            Published from Casablanca, Morocco.
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-3 col-6">
+          <div class="footer-heading">Navigation</div>
+          <a href="index.html" class="footer-link">Articles &amp; Feed</a>
+          <a href="page.html" class="footer-link">About &amp; Environment</a>
+          <a href="index.html#topics" class="footer-link">Topic Index</a>
+          <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="footer-link">GitHub Projects</a>
+        </div>
+
+        <div class="col-lg-4 col-md-3 col-6">
+          <div class="footer-heading">Colophon</div>
+          <p style="color: var(--text-muted); font-size: 0.8rem;" class="mb-2">
+            Built with semantic HTML &amp; Bootstrap 5.3. Set in JetBrains Mono. Zero trackers, cookies, or remote
+            analytics.
+          </p>
+          <div class="d-flex gap-3 font-mono" style="font-size: 0.8rem;">
+            <a href="mailto:contact@amineasli.com" class="footer-link mb-0"><i class="bi bi-envelope"></i> Email</a>
+            <a href="#" class="footer-link mb-0"><i class="bi bi-rss"></i> RSS</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+        style="border-color: var(--border-subtle) !important; font-size: 0.8rem;">
+        <div style="color: var(--text-muted);">
+          &copy; 2026 <span class="text-white">amine asli</span> <span style="color: var(--accent-green);">//</span>
+          notes &bull; MIT License
+        </div>
+        <div>
+          <a href="#" class="text-white text-decoration-none">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Script -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

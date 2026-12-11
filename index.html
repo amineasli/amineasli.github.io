@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>amine asli // notes</title>
+  <meta name="description"
+    content="Engineering notes on systems programming, microarchitecture, and deterministic software.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Site Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav sticky-top">
+    <div class="container py-3 d-flex justify-content-between align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none">
+        <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+        <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+        <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </a>
+
+      <nav class="d-flex gap-1 gap-md-2 align-items-center">
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="page.html" class="nav-link">About</a>
+        <a href="https://github.com/amineasli" target="_blank" rel="noopener"
+          class="nav-link d-none d-sm-inline-block">GitHub</a>
+        <a href="#search-anchor" class="tag-link ms-2 d-none d-md-inline-block">
+          <i class="bi bi-search"></i> Search
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Feed & Sidebar -->
+  <main class="container my-5" id="feed-anchor">
+    <div class="row g-4">
+
+      <!-- Articles Feed -->
+      <div class="col-lg-8">
+
+        <!-- Filter Controls & Counter -->
+        <div
+          class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4 pb-2 border-bottom"
+          style="border-color: var(--border-subtle) !important;">
+          <div class="d-flex flex-wrap gap-1 align-items-center">
+            <button type="button" class="filter-btn active" data-category="all">All</button>
+            <button type="button" class="filter-btn" data-category="java">Java</button>
+            <button type="button" class="filter-btn" data-category="design-patterns">Design Patterns</button>
+            <button type="button" class="filter-btn" data-category="architecture">Architecture</button>
+            <button type="button" class="filter-btn" data-category="systems">Systems</button>
+            <button type="button" class="filter-btn" data-category="low-level">Low-Level</button>
+          </div>
+          <span id="counter" style="color: var(--text-muted); font-size: 0.8rem;">Showing 5 of 5 articles</span>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="card-static p-4 mb-4 d-none text-center">
+          <p class="mb-3" style="color: var(--text-muted);">No articles matched your search or selected topic.</p>
+          <button type="button" id="reset-filters" class="btn-action">Reset Filters</button>
+        </div>
+
+        <!-- Article Card: Notification Pattern -->
+        <article class="card-panel p-4 mb-4 article-card"
+          data-tags="java design-patterns clean-architecture validation" data-category="architecture">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge-pill badge-green">ARCHITECTURE</span>
+            <time datetime="2026-04-17" style="color: var(--text-muted); font-size: 0.8rem;">April 17, 2026</time>
+          </div>
+
+          <h2 class="h4 mb-2">
+            <a href="stop-using-exceptions-validation-use-notification-pattern.html" class="text-white">Stop Using
+              Exceptions for Validation: Use the Notification Pattern Instead</a>
+          </h2>
+
+          <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem;">
+            Why throwing exceptions for validation leads to frustrating fail-fast flows, and how Martin Fowler's
+            Notification Pattern collects all validation errors cleanly in a single pass.
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="tag-link" data-filter-topic="java">#java</button>
+              <button type="button" class="tag-link" data-filter-topic="design-patterns">#design-patterns</button>
+              <button type="button" class="tag-link" data-filter-topic="clean-architecture">#clean-architecture</button>
+              <button type="button" class="tag-link" data-filter-topic="validation">#validation</button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">2 min read</span>
+          </div>
+        </article>
+
+        <!-- Article Card: Behavior Parameterization -->
+        <article class="card-panel p-4 mb-4 article-card"
+          data-tags="java design-patterns clean-architecture functional-programming" data-category="architecture">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge-pill badge-green">ARCHITECTURE</span>
+            <time datetime="2026-04-23" style="color: var(--text-muted); font-size: 0.8rem;">April 23, 2026</time>
+          </div>
+
+          <h2 class="h4 mb-2">
+            <a href="how-behavior-parameterization-helps-you-write-adaptable-code.html" class="text-white">How Behavior
+              Parameterization Helps You Write Adaptable Code for Changing Requirements</a>
+          </h2>
+
+          <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem;">
+            How refactoring hardcoded filter methods step by step into Java's Predicate functional interface keeps your
+            code DRY, flexible, and ready for evolving requirements.
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="tag-link" data-filter-topic="java">#java</button>
+              <button type="button" class="tag-link" data-filter-topic="design-patterns">#design-patterns</button>
+              <button type="button" class="tag-link" data-filter-topic="clean-architecture">#clean-architecture</button>
+              <button type="button" class="tag-link"
+                data-filter-topic="functional-programming">#functional-programming</button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">4 min read</span>
+          </div>
+        </article>
+
+        <!-- Article Card: Custom Java Rules Engine -->
+        <article class="card-panel p-4 mb-4 article-card" data-tags="java design-patterns clean-architecture rules-engine"
+          data-category="architecture">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge-pill badge-green">ARCHITECTURE</span>
+            <time datetime="2026-05-02" style="color: var(--text-muted); font-size: 0.8rem;">May 2, 2026</time>
+          </div>
+
+          <h2 class="h4 mb-2">
+            <a href="stop-hardcoding-business-logic-build-custom-rules-engine.html" class="text-white">Stop Hardcoding
+              Business Logic: Build a Custom Rules Engine Instead</a>
+          </h2>
+
+          <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem;">
+            How to move volatile business logic out of imperative conditionals by building a lightweight Java Business
+            Rules Engine with Facts, Conditions, Actions, and a fluent Builder API.
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="tag-link" data-filter-topic="java">#java</button>
+              <button type="button" class="tag-link" data-filter-topic="design-patterns">#design-patterns</button>
+              <button type="button" class="tag-link" data-filter-topic="clean-architecture">#clean-architecture</button>
+              <button type="button" class="tag-link" data-filter-topic="rules-engine">#rules-engine</button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">5 min read</span>
+          </div>
+        </article>
+
+        <!-- Article Card: Java Strategy Pattern -->
+        <article class="card-panel p-4 mb-4 article-card" data-tags="java design-patterns clean-architecture oop"
+          data-category="architecture">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge-pill badge-green">ARCHITECTURE</span>
+            <time datetime="2026-05-09" style="color: var(--text-muted); font-size: 0.8rem;">May 9, 2026</time>
+          </div>
+
+          <h2 class="h4 mb-2">
+            <a href="from-tangled-logic-clean-code-strategy-pattern.html" class="text-white">From Tangled Logic to Clean
+              Code: The Strategy Pattern</a>
+          </h2>
+
+          <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem;">
+            Why sprawling if/else payment conditionals violate SOLID principles, and how encapsulating algorithms behind
+            a shared Strategy interface keeps your Java code extensible.
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="tag-link" data-filter-topic="java">#java</button>
+              <button type="button" class="tag-link" data-filter-topic="design-patterns">#design-patterns</button>
+              <button type="button" class="tag-link" data-filter-topic="clean-architecture">#clean-architecture</button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">4 min read</span>
+          </div>
+        </article>
+
+        <!-- Article Card: Java Decorator Pattern -->
+        <article class="card-panel p-4 mb-4 article-card" data-tags="java design-patterns clean-architecture oop"
+          data-category="architecture">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge-pill badge-green">ARCHITECTURE</span>
+            <time datetime="2026-05-25" style="color: var(--text-muted); font-size: 0.8rem;">May 25, 2026</time>
+          </div>
+
+          <h2 class="h4 mb-2">
+            <a href="solving-class-explosion-java-decorator-pattern.html" class="text-white">Solving Class Explosion in
+              Java with the Decorator Pattern</a>
+          </h2>
+
+          <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem;">
+            Why modeling customizable telecom services with inheritance leads to hundreds of rigid subclasses, and how
+            runtime composition with the Decorator pattern eliminates duplication.
+          </p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="tag-link" data-filter-topic="java">#java</button>
+              <button type="button" class="tag-link" data-filter-topic="design-patterns">#design-patterns</button>
+              <button type="button" class="tag-link" data-filter-topic="clean-architecture">#clean-architecture</button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.8rem;">6 min read</span>
+          </div>
+        </article>
+
+        <!-- Pagination -->
+        <div class="card-static p-3 d-flex justify-content-between align-items-center" style="font-size: 0.85rem;">
+          <span style="color: var(--text-muted);">&larr; Newer Articles</span>
+          <span class="text-white">Page 1 of 1</span>
+          <span style="color: var(--text-muted);">Older Articles &rarr;</span>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="col-lg-4">
+
+        <!-- Instant Search -->
+        <div class="card-static p-3 mb-4" id="search-anchor">
+          <div class="fw-bold mb-2 text-white" style="font-size: 0.8rem;">Search Notes</div>
+          <div class="search-input-group">
+            <span class="search-icon"><i class="bi bi-search"></i></span>
+            <input type="text" id="site-search" class="search-input" placeholder="Search by topic, tag, or title..."
+              aria-label="Search articles">
+          </div>
+        </div>
+
+        <!-- Topics -->
+        <div class="card-static p-3 mb-4" id="topics">
+          <div class="fw-bold mb-3 text-white" style="font-size: 0.8rem;">Topics</div>
+          <div class="d-flex flex-column gap-2" style="font-size: 0.85rem;">
+            <div class="d-flex justify-content-between border-bottom pb-1" style="border-color: var(--border-subtle) !important;">
+              <a href="#" class="text-white text-decoration-none" data-filter-topic="java">Java</a>
+              <span style="color: var(--accent-green);">05</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom pb-1" style="border-color: var(--border-subtle) !important;">
+              <a href="#" class="text-white text-decoration-none" data-filter-topic="design-patterns">Design Patterns</a>
+              <span style="color: var(--accent-green);">05</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom pb-1" style="border-color: var(--border-subtle) !important;">
+              <a href="#" class="text-white text-decoration-none" data-filter-topic="architecture">Architecture</a>
+              <span style="color: var(--accent-green);">05</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom pb-1" style="border-color: var(--border-subtle) !important;">
+              <a href="#" class="text-white text-decoration-none" data-filter-topic="systems">Systems</a>
+              <span style="color: var(--accent-green);">00</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom pb-1" style="border-color: var(--border-subtle) !important;">
+              <a href="#" class="text-white text-decoration-none" data-filter-topic="low-level">Low-Level</a>
+              <span style="color: var(--accent-green);">00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Author Card -->
+        <div class="card-static p-3 mb-4">
+          <div class="fw-bold mb-2 text-white" style="font-size: 0.8rem;">Amine Asli</div>
+          <p style="color: var(--text-main); font-size: 0.85rem; margin-bottom: 0.75rem;">
+            Curious by nature, self-taught by choice, and passionate about technology. A polyglot developer fascinated by the diversity of programming languages, software paradigms, and the ideas shaping modern computing.
+          </p>
+          <div class="d-flex gap-3" style="font-size: 0.8rem;">
+            <a href="page.html"><i class="bi bi-person"></i> About Me</a>
+            <a href="https://github.com/amineasli" target="_blank" rel="noopener"><i class="bi bi-github"></i>
+              GitHub</a>
+            <a href="mailto:contact@amineasli.com"><i class="bi bi-envelope"></i> Contact</a>
+          </div>
+        </div>
+
+        <!-- Subscription -->
+        <div class="card-static p-3">
+          <div class="fw-bold mb-2 text-white" style="font-size: 0.8rem;">Subscribe</div>
+          <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.75rem;">
+            Get notified when new engineering notes and deep dives are published.
+          </p>
+          <form id="subscribe-form">
+            <input type="email" required class="form-control rounded-0 mb-2 font-mono"
+              placeholder="your.email@domain.com"
+              style="background: var(--bg-code); border: 1px solid var(--border-subtle); color: #fff; font-size: 0.85rem;">
+            <button type="submit" class="btn-action w-100 text-center">Subscribe</button>
+          </form>
+          <div id="subscribe-status" class="mt-2 d-none" style="color: var(--accent-green); font-size: 0.78rem;"></div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-4">
+
+        <div class="col-lg-5 col-md-6">
+          <div class="d-flex align-items-center text-white text-decoration-none mb-3">
+            <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+            <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+            <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+            <span class="brand-cursor" aria-hidden="true"></span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 380px;" class="mb-3">
+            Independent notes on systems programming, microarchitecture, low-latency networking, and software
+            craftsmanship.
+          </p>
+          <div style="color: var(--text-muted); font-size: 0.8rem;">
+            Published from Casablanca, Morocco.
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-3 col-6">
+          <div class="footer-heading">Navigation</div>
+          <a href="index.html" class="footer-link">Articles &amp; Feed</a>
+          <a href="page.html" class="footer-link">About &amp; Environment</a>
+          <a href="index.html#topics" class="footer-link">Topic Index</a>
+          <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="footer-link">GitHub Projects</a>
+        </div>
+
+        <div class="col-lg-4 col-md-3 col-6">
+          <div class="footer-heading">Colophon</div>
+          <p style="color: var(--text-muted); font-size: 0.8rem;" class="mb-2">
+            Built with semantic HTML &amp; Bootstrap 5.3. Set in JetBrains Mono. Zero trackers, cookies, or remote
+            analytics.
+          </p>
+          <div class="d-flex gap-3 font-mono" style="font-size: 0.8rem;">
+            <a href="mailto:contact@amineasli.com" class="footer-link mb-0"><i class="bi bi-envelope"></i> Email</a>
+            <a href="#" class="footer-link mb-0"><i class="bi bi-rss"></i> RSS</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+        style="border-color: var(--border-subtle) !important; font-size: 0.8rem;">
+        <div style="color: var(--text-muted);">
+          &copy; 2026 <span class="text-white">amine asli</span> <span style="color: var(--accent-green);">//</span>
+          notes &bull; MIT License
+        </div>
+        <div>
+          <a href="#" class="text-white text-decoration-none">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Script -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

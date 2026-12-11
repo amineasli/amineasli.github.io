@@ -1,0 +1,414 @@
+/* ==========================================================================
+   amine asli // notes — Design System & Monochrome Palette
+   ========================================================================== */
+:root {
+  --bg-base:        #080c08;
+  --bg-surface:     #0e140e;
+  --bg-elevated:    #141c14;
+  --bg-code:        #050805;
+
+  --accent-green:   #00ff66;
+  --accent-soft:    #38ef7d;
+  --accent-amber:   #ffd166;
+
+  --text-main:      #dbe6dc;   /* High-contrast readable soft mint */
+  --text-muted:     #78927a;   /* Subtle metadata */
+  --border-subtle:  #1b271c;   /* Structural 1px gridlines */
+  --border-focus:   #00ff66;
+
+  --font-mono:      'JetBrains Mono', monospace;
+}
+
+/* Base Reset & Crisp Rendering */
+*, *::before, *::after {
+  box-sizing: border-box;
+  text-shadow: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+::selection {
+  background: var(--accent-green);
+  color: #000000;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mono);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--accent-green);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+code {
+  color: var(--accent-soft);
+  background: var(--bg-elevated);
+  padding: 1px 5px;
+  font-size: 0.88em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Stepped Hardware Blinking Block Cursor */
+.brand-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.15em;
+  background-color: var(--accent-green);
+  vertical-align: -0.18em;
+  margin-left: 6px;
+  animation: cursor-blink 1.06s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Navigation Header
+   ========================================================================== */
+.site-nav {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 1020;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  color: var(--text-muted) !important;
+  padding: 0.45rem 0.75rem !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-green) !important;
+}
+
+/* ==========================================================================
+   Cards & Structural Panels
+   ========================================================================== */
+.card-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0px;
+  transition: border-color 0.15s ease;
+}
+
+.card-panel:hover {
+  border-color: var(--accent-soft);
+}
+
+.card-static {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0px;
+}
+
+/* ==========================================================================
+   Badges, Tags & Filter Buttons
+   ========================================================================== */
+.badge-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  line-height: 1.3;
+  border-radius: 0px;
+  display: inline-block;
+}
+
+.badge-green {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.badge-amber {
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+.tag-link {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  text-decoration: none !important;
+  display: inline-block;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tag-link:hover {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* ==========================================================================
+   Code Blocks & Syntax Highlighting
+   ========================================================================== */
+.code-container {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  margin: 1.5rem 0;
+}
+
+.code-header {
+  background: #090f09;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+pre.code-body {
+  padding: 1.25rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e5f5e7;
+  overflow-x: auto;
+}
+
+.kwd { color: var(--accent-green); font-weight: 700; }
+.fn  { color: #ffffff; font-weight: 600; }
+.typ { color: #86efac; }
+.str { color: #a7f3d0; }
+.num { color: var(--accent-amber); }
+.com { color: #4e7352; font-style: italic; }
+
+/* ==========================================================================
+   Callouts, Inputs & Action Buttons
+   ========================================================================== */
+.callout {
+  border-left: 3px solid var(--accent-green);
+  background: var(--bg-elevated);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.callout.warning {
+  border-left-color: var(--accent-amber);
+}
+
+.search-input-group {
+  display: flex;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+}
+
+.search-input-group:focus-within {
+  border-color: var(--border-focus);
+}
+
+.search-icon {
+  padding: 7px 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  background: #090f09;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #3f5842;
+}
+
+.btn-action {
+  background: transparent;
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-action:hover {
+  background: var(--accent-green);
+  color: #000000;
+}
+
+.btn-sm-copy {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  background: transparent;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.btn-sm-copy:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* ==========================================================================
+   Article Reading View & Sticky TOC
+   ========================================================================== */
+.article-prose {
+  line-height: 1.8;
+}
+
+.article-prose h2 {
+  scroll-margin-top: 5.5rem;
+}
+
+.toc-item {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  display: block;
+  padding: 4px 0;
+  text-decoration: none !important;
+  border-left: 2px solid transparent;
+  padding-left: 8px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-item:hover,
+.toc-item.active {
+  color: var(--accent-green);
+  border-left-color: var(--accent-green);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  margin-top: 6rem;
+  padding: 4rem 0 2rem;
+  font-size: 0.85rem;
+}
+
+.footer-heading {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-green);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Print Stylesheet (Clean White Paper Output)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  .site-nav,
+  .site-footer,
+  aside,
+  .btn-sm-copy,
+  .tag-link {
+    display: none !important;
+  }
+
+  h1, h2, h3, h4, strong {
+    color: #000000 !important;
+  }
+
+  .card-panel,
+  .code-container,
+  .callout {
+    background: #f8f9fa !important;
+    border-color: #cccccc !important;
+    color: #111111 !important;
+  }
+
+  pre.code-body,
+  .kwd, .fn, .typ, .num, .com {
+    color: #111111 !important;
+  }
+}

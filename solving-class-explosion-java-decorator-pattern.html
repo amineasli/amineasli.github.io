@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solving Class Explosion in Java with the Decorator Pattern — amine asli // notes</title>
+  <meta name="description"
+    content="How to avoid rigid inheritance hierarchies and subclass explosion in Java telecom domain models using the Decorator design pattern.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Site Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav sticky-top">
+    <div class="container py-3 d-flex justify-content-between align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none">
+        <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+        <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+        <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </a>
+
+      <nav class="d-flex gap-1 gap-md-2 align-items-center">
+        <a href="index.html" class="nav-link active">Articles</a>
+        <a href="page.html" class="nav-link">About</a>
+        <a href="https://github.com/amineasli" target="_blank" rel="noopener"
+          class="nav-link d-none d-sm-inline-block">GitHub</a>
+        <a href="index.html" class="tag-link ms-2 d-none d-md-inline-block">
+          <i class="bi bi-arrow-left"></i> All Articles
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Post Body Layout -->
+  <div class="container my-5">
+    <div class="row g-5">
+
+      <!-- Primary Reading Column -->
+      <main class="col-lg-8">
+
+        <header class="mb-4 pb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
+          <div class="d-flex gap-2 align-items-center mb-2" style="font-size: 0.8rem; color: var(--text-muted);">
+            <time datetime="2026-05-25">May 25, 2026</time>
+            <span>&bull;</span>
+            <span>6 min read</span>
+            <span>&bull;</span>
+            <span class="text-white">Java &amp; Clean Architecture</span>
+          </div>
+
+          <h1 class="display-6 fw-bold text-white mb-3">
+            Solving Class Explosion in Java with the Decorator Pattern
+          </h1>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="index.html?topic=java" class="tag-link">#java</a>
+            <a href="index.html?topic=design-patterns" class="tag-link">#design-patterns</a>
+            <a href="index.html?topic=clean-architecture" class="tag-link">#clean-architecture</a>
+            <a href="index.html?topic=oop" class="tag-link">#oop</a>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <p class="lead" style="color: #ffffff; font-size: 1.05rem;">
+            In telecom platforms, when a customer buys a new SIM card, they do not simply receive a basic connection.
+            They usually get a highly customizable line. Some customers may require voice calling and SMS services,
+            others may prefer 4G / 5G internet access, voicemail, or additional services.
+          </p>
+
+          <!-- Section 1 -->
+          <h2 id="before-inheritance-trap" class="h4 text-white mt-5 mb-3">Before: The Inheritance Trap</h2>
+
+          <h3 class="h6 text-white mt-4 mb-2">Basic class</h3>
+          <p>
+            Suppose we start by modeling a standard telecom connection with a simple base class:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>BasicLine.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">class</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return</span> <span class="str">"Basic Network Connection"</span>;
+    }
+}</code></pre>
+          </div>
+
+          <p>
+            Now the customers may request adding more services: Voice Calling, SMS, 5G...
+          </p>
+
+          <p>
+            If you use inheritance only, you end up needing potentially hundreds of subclasses, something we refer to as
+            <strong>class or inheritance explosion</strong>.
+          </p>
+
+          <h3 class="h6 text-white mt-4 mb-2">First Level Subclasses</h3>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FirstLevelSubclasses.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">class</span> <span class="typ">VoiceLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Voice Calling"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">SMSLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + SMS Service"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">Data5GLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + 5G Data"</span>;
+    }
+}</code></pre>
+          </div>
+
+          <h3 class="h6 text-white mt-4 mb-2">Combination of Subclasses</h3>
+          <p>
+            Now things start exploding and getting worse. As a reminder, Java does not support multiple inheritance
+            (Shout out to the holy C++ ;-). Because we are unable to extend from both <code>VoiceLine</code> and
+            <code>Data5GLine</code> at the same time, the developer is forced to either duplicate code or create a
+            deeply rigid hierarchy of classes:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>CombinationSubclasses.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="kwd">class</span> <span class="typ">VoiceAndSMSLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Voice Calling + SMS Service"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">VoiceAndData5GLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Voice Calling + 5G Data"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">SMSAndData5GLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + SMS Service + 5G Data"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">VoiceAndSMSAndData5GLine</span> <span class="kwd">extends</span> <span class="typ">BasicLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Voice Calling + SMS Service + 5G Data"</span>;
+    }
+}</code></pre>
+          </div>
+
+          <p>
+            Or maybe the developer tries to chain the services via inheritance and creates what we call a rigid
+            hierarchy:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>RigidHierarchy.txt</span>
+            </div>
+            <pre class="code-body"><code><span class="typ">BasicLine</span>
+  └── <span class="typ">VoiceLine</span>
+        └── <span class="typ">VoiceAndSMSLine</span>
+              └── <span class="typ">VoiceAndSMSAndData5GLine</span></code></pre>
+          </div>
+
+          <p>
+            Based on this bad architecture, what will happen if the marketing team decides to change the name of the
+            <code>'5G Data'</code> service to <code>'Ultra-Fast 5G Data'</code>? The developer has to hunt down
+            <code>Data5GLine</code>, <code>VoiceAndData5GLine</code>, <code>SMSAndData5GLine</code>, and
+            <code>VoiceAndSMSAndData5GLine</code> just to update a single <code>String</code>. Can you feel the pain?
+          </p>
+
+          <!-- Section 2 -->
+          <h2 id="after-decorator-solution" class="h4 text-white mt-5 mb-3">After: The Decorator Solution</h2>
+
+          <h3 class="h6 text-white mt-4 mb-2">Meet the Decorator pattern: the cure for ugly code</h3>
+          <p>
+            Now that you have seen that representing our services using inheritance results in class explosion and rigid
+            design, let's look at a better alternative.
+          </p>
+
+          <p>
+            We will start with a <code>BasicLine</code> object and "decorate" it with more services at runtime. For
+            example, if the customer wants a <code>BasicLine</code> with Voice, SMS, and 5G, we will:
+          </p>
+
+          <ol class="mb-4">
+            <li>Start with a <code>BasicLine</code> object.</li>
+            <li>Decorate it with a <code>VoiceDecorator</code> object.</li>
+            <li>Decorate it with an <code>SMSDecorator</code> object.</li>
+            <li>Decorate it with a <code>Data5GDecorator</code> object.</li>
+            <li>Call <code>getService()</code> and rely on delegation to add up the other services.</li>
+          </ol>
+
+          <p>
+            Okay, but how do you "decorate" an object, and how does delegation come into this?
+          </p>
+
+          <p>
+            Let's first take a look at the Decorator Pattern description:
+          </p>
+
+          <div class="callout">
+            <strong class="text-white">Definition &mdash; Decorator Pattern:</strong><br>
+            The Decorator Pattern attaches additional responsibilities to an object dynamically. Decorators provide a
+            flexible alternative to subclassing for extending functionality.
+          </div>
+
+          <p>
+            It's time to whip this design into some real code.
+          </p>
+
+          <!-- Section 3 -->
+          <h2 id="java-implementation" class="h4 text-white mt-5 mb-3">Step-by-Step Java Implementation</h2>
+
+          <h3 class="h6 text-white mt-4 mb-2">1. The Shared Interface (Component)</h3>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>TelecomLine.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="com">// 1. The Shared Interface</span>
+<span class="kwd">interface</span> <span class="typ">TelecomLine</span> {
+    <span class="typ">String</span> <span class="fn">getService</span>();
+}</code></pre>
+          </div>
+
+          <h3 class="h6 text-white mt-4 mb-2">2. The Core Object (Concrete Component)</h3>
+          <p>
+            This is the bare minimum each customer gets before any extra services are added.
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>BasicLine.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="com">// 2. The Core Object</span>
+<span class="kwd">class</span> <span class="typ">BasicLine</span> <span class="kwd">implements</span> <span class="typ">TelecomLine</span> {
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return</span> <span class="str">"Basic Network Connection"</span>;
+    }
+}</code></pre>
+          </div>
+
+          <h3 class="h6 text-white mt-4 mb-2">3. The Base Decorator</h3>
+          <p>
+            This is the most important piece of the puzzle. The base decorator implements the <code>TelecomLine</code>
+            interface but holds a reference to a <code>TelecomLine</code> object.
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>LineDecorator.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="com">// 3. The Base Decorator</span>
+<span class="kwd">abstract class</span> <span class="typ">LineDecorator</span> <span class="kwd">implements</span> <span class="typ">TelecomLine</span> {
+    <span class="kwd">protected final</span> <span class="typ">TelecomLine</span> wrappedLine;
+    
+    <span class="kwd">public</span> <span class="fn">LineDecorator</span>(<span class="typ">TelecomLine</span> line) {
+        <span class="kwd">this</span>.wrappedLine = line;
+    }    
+    
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return</span> wrappedLine.<span class="fn">getService</span>();
+    }
+}</code></pre>
+          </div>
+
+          <h3 class="h6 text-white mt-4 mb-2">4. The Concrete Decorators (The Add-ons)</h3>
+          <p>
+            Now we define our standalone services.
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>ConcreteDecorators.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="com">// 4. The Concrete Decorators</span>
+<span class="kwd">class</span> <span class="typ">VoiceDecorator</span> <span class="kwd">extends</span> <span class="typ">LineDecorator</span> {
+    <span class="kwd">public</span> <span class="fn">VoiceDecorator</span>(<span class="typ">TelecomLine</span> line) {
+        <span class="kwd">super</span>(line);
+    }
+    
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Voice Calling"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">SMSDecorator</span> <span class="kwd">extends</span> <span class="typ">LineDecorator</span> {
+    <span class="kwd">public</span> <span class="fn">SMSDecorator</span>(<span class="typ">TelecomLine</span> line) {
+        <span class="kwd">super</span>(line);
+    }
+
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + SMS Service"</span>;
+    }
+}
+
+<span class="kwd">class</span> <span class="typ">Data5GDecorator</span> <span class="kwd">extends</span> <span class="typ">LineDecorator</span> {
+    <span class="kwd">public</span> <span class="fn">Data5GDecorator</span>(<span class="typ">TelecomLine</span> line) {
+        <span class="kwd">super</span>(line);
+    }
+
+    <span class="kwd">@Override</span>
+    <span class="kwd">public</span> <span class="typ">String</span> <span class="fn">getService</span>() {
+        <span class="kwd">return super</span>.<span class="fn">getService</span>() + <span class="str">" + Ultra-Fast 5G Data"</span>;
+    }
+}</code></pre>
+          </div>
+
+          <h3 class="h6 text-white mt-4 mb-2">5. The Client Code Implementation</h3>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>Main.java</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code><span class="com">// 5. The Main Execution Class</span>
+<span class="kwd">public class</span> <span class="typ">Main</span> {
+    <span class="kwd">public static void</span> <span class="fn">main</span>(<span class="typ">String</span>[] args) {
+        
+        System.out.println(<span class="str">"--- Customer 1 ---"</span>);
+        <span class="typ">TelecomLine</span> basicLine = <span class="kwd">new</span> <span class="typ">BasicLine</span>();
+        System.out.println(basicLine.<span class="fn">getService</span>());
+
+        System.out.println(<span class="str">"\n--- Customer 2 ---"</span>);
+        <span class="typ">TelecomLine</span> voiceLine = <span class="kwd">new</span> <span class="typ">VoiceDecorator</span>(<span class="kwd">new</span> <span class="typ">BasicLine</span>());
+        System.out.println(voiceLine.<span class="fn">getService</span>());
+
+        System.out.println(<span class="str">"\n--- Customer 3 ---"</span>);
+        <span class="typ">TelecomLine</span> premiumLine = <span class="kwd">new</span> <span class="typ">Data5GDecorator</span>(
+                                      <span class="kwd">new</span> <span class="typ">SMSDecorator</span>(
+                                          <span class="kwd">new</span> <span class="typ">VoiceDecorator</span>(
+                                              <span class="kwd">new</span> <span class="typ">BasicLine</span>()
+                                          )
+                                      )
+                                  );
+        System.out.println(premiumLine.<span class="fn">getService</span>());
+    }
+}</code></pre>
+          </div>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>Console Output</span>
+              <button type="button" class="btn-sm-copy">Copy</button>
+            </div>
+            <pre class="code-body"><code>--- Customer 1 ---
+Basic Network Connection
+
+--- Customer 2 ---
+Basic Network Connection + Voice Calling
+
+--- Customer 3 ---
+Basic Network Connection + Voice Calling + SMS Service + Ultra-Fast 5G Data</code></pre>
+          </div>
+
+          <!-- Section 4 -->
+          <h2 id="wrapping-up" class="h4 text-white mt-5 mb-3">Wrapping up</h2>
+          <p>
+            The Decorator Pattern is a streamlined technique that lets you assemble the exact functionality at runtime.
+            It offers an alternative to creating a whole forest of classes and subclasses to cover every possible
+            combination of features. Instead, with the Decorator pattern, you create one basic class that covers core
+            functionality and a set of decorator classes for the features that go with it. Each decorator implements the
+            same interface but adds its own twist to that interface.
+          </p>
+
+          <p>
+            I put the full working source code in a <a
+              href="https://gist.github.com/amineasli/b606d95f0f8669eed0b8374d3b90552a" target="_blank"
+              rel="noopener">GitHub Gist</a>.
+          </p>
+        </article>
+
+        <!-- Previous / Next Post Navigation -->
+        <nav class="card-panel p-3 my-5 d-flex justify-content-between align-items-center" style="font-size: 0.85rem;">
+          <a href="from-tangled-logic-clean-code-strategy-pattern.html">&larr; From Tangled Logic to Clean Code</a>
+          <a href="index.html">All Articles &rarr;</a>
+        </nav>
+
+        <!-- Author Signature Card -->
+        <div class="card-panel p-4">
+          <div class="fw-bold text-white mb-1">Amine Asli</div>
+          <p style="color: var(--text-main); font-size: 0.88rem; margin: 0;">
+            Full-Stack Engineer &amp; systems enthusiast writing about Java, clean architecture, microservices, and
+            low-latency systems.
+          </p>
+        </div>
+
+      </main>
+
+      <!-- Sticky Table of Contents & Actions -->
+      <aside class="col-lg-4 d-none d-lg-block">
+        <div class="sticky-top" style="top: 5.5rem;">
+
+          <div class="card-panel p-3 mb-4">
+            <div class="fw-bold mb-3 text-white" style="font-size: 0.8rem;">Contents</div>
+            <nav class="d-flex flex-column gap-1">
+              <a href="#before-inheritance-trap" class="toc-item active">1. Before: The Inheritance Trap</a>
+              <a href="#after-decorator-solution" class="toc-item">2. After: The Decorator Solution</a>
+              <a href="#java-implementation" class="toc-item">3. Java Implementation</a>
+              <a href="#wrapping-up" class="toc-item">4. Wrapping Up</a>
+            </nav>
+          </div>
+
+          <div class="card-panel p-3">
+            <div class="fw-bold mb-2 text-white" style="font-size: 0.8rem;">Article Actions</div>
+            <div class="d-flex flex-column gap-2" style="font-size: 0.8rem;">
+              <a href="https://gist.github.com/amineasli/b606d95f0f8669eed0b8374d3b90552a" target="_blank"
+                rel="noopener" class="text-white text-decoration-none">
+                <i class="bi bi-github"></i> View Full Gist
+              </a>
+              <a href="javascript:window.print()" class="text-white text-decoration-none">
+                <i class="bi bi-printer"></i> Print Clean Text
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 mb-4">
+
+        <div class="col-lg-5 col-md-6">
+          <div class="d-flex align-items-center text-white text-decoration-none mb-3">
+            <span class="fw-bold fs-5 tracking-tight">amine asli</span>
+            <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
+            <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+            <span class="brand-cursor" aria-hidden="true"></span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 380px;" class="mb-3">
+            Independent notes on systems programming, microarchitecture, low-latency networking, and software
+            craftsmanship.
+          </p>
+          <div style="color: var(--text-muted); font-size: 0.8rem;">
+            Published from Casablanca, Morocco.
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-3 col-6">
+          <div class="footer-heading">Navigation</div>
+          <a href="index.html" class="footer-link">Articles &amp; Feed</a>
+          <a href="page.html" class="footer-link">About &amp; Environment</a>
+          <a href="index.html#topics" class="footer-link">Topic Index</a>
+          <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="footer-link">GitHub Projects</a>
+        </div>
+
+        <div class="col-lg-4 col-md-3 col-6">
+          <div class="footer-heading">Colophon</div>
+          <p style="color: var(--text-muted); font-size: 0.8rem;" class="mb-2">
+            Built with semantic HTML &amp; Bootstrap 5.3. Set in JetBrains Mono. Zero trackers, cookies, or remote
+            analytics.
+          </p>
+          <div class="d-flex gap-3 font-mono" style="font-size: 0.8rem;">
+            <a href="mailto:contact@amineasli.com" class="footer-link mb-0"><i class="bi bi-envelope"></i> Email</a>
+            <a href="#" class="footer-link mb-0"><i class="bi bi-rss"></i> RSS</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+        style="border-color: var(--border-subtle) !important; font-size: 0.8rem;">
+        <div style="color: var(--text-muted);">
+          &copy; 2026 <span class="text-white">amine asli</span> <span style="color: var(--accent-green);">//</span>
+          notes &bull; MIT License
+        </div>
+        <div>
+          <a href="#" class="text-white text-decoration-none">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Script -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>
