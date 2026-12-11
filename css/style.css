@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -39,6 +40,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
+  overflow-x: hidden;
+}
+
+.row > * {
+  min-width: 0;
 }
 
 ::selection {
@@ -53,11 +59,13 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.35;
+  overflow-wrap: break-word;
 }
 
 a {
   color: var(--accent-green);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.15s ease;
 }
 
@@ -71,6 +79,7 @@ code {
   background: var(--bg-elevated);
   padding: 1px 5px;
   font-size: 0.88em;
+  word-break: break-word;
 }
 
 pre code {
@@ -78,6 +87,7 @@ pre code {
   padding: 0;
   color: inherit;
   font-size: inherit;
+  word-break: normal;
 }
 
 /* Stepped Hardware Blinking Block Cursor */
@@ -88,6 +98,7 @@ pre code {
   background-color: var(--accent-green);
   vertical-align: -0.18em;
   margin-left: 6px;
+  flex-shrink: 0;
   animation: cursor-blink 1.06s step-end infinite;
 }
 
@@ -105,11 +116,22 @@ pre code {
   z-index: 1020;
 }
 
+.site-brand {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.site-brand-sub {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 .nav-link {
   font-size: 0.85rem;
   color: var(--text-muted) !important;
   padding: 0.45rem 0.75rem !important;
   text-decoration: none !important;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -203,6 +225,8 @@ pre code {
   background: var(--bg-code);
   border: 1px solid var(--border-subtle);
   margin: 1.5rem 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .code-header {
@@ -214,6 +238,14 @@ pre code {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
+}
+
+.code-header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 pre.code-body {
@@ -223,7 +255,9 @@ pre.code-body {
   font-size: 0.88rem;
   line-height: 1.65;
   color: #e5f5e7;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .kwd { color: var(--accent-green); font-weight: 700; }
@@ -309,6 +343,7 @@ pre.code-body {
   background: transparent;
   font-family: var(--font-mono);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .btn-sm-copy:hover {
@@ -321,10 +356,35 @@ pre.code-body {
    ========================================================================== */
 .article-prose {
   line-height: 1.8;
+  overflow-wrap: break-word;
 }
 
 .article-prose h2 {
   scroll-margin-top: 5.5rem;
+}
+
+.mobile-toc summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.mobile-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-toc-chevron {
+  transition: transform 0.15s ease;
+}
+
+.mobile-toc[open] .mobile-toc-chevron {
+  transform: rotate(180deg);
+}
+
+.specs-label {
+  color: var(--text-muted);
+  width: 38%;
+  min-width: 140px;
 }
 
 .toc-item {
@@ -378,6 +438,84 @@ pre.code-body {
 }
 
 /* ==========================================================================
+   Mobile Breakpoint (< 768px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .site-brand {
+    font-size: 0.98rem;
+  }
+
+  .site-brand-sub {
+    font-size: 0.85rem;
+  }
+
+  .brand-cursor {
+    width: 7px;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.45rem !important;
+  }
+
+  .display-6 {
+    font-size: 1.38rem;
+  }
+
+  .card-panel,
+  .card-static {
+    padding: 1rem !important;
+  }
+
+  pre.code-body {
+    padding: 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .filter-btn,
+  .tag-link {
+    padding: 6px 10px;
+  }
+
+  .btn-sm-copy {
+    padding: 5px 10px;
+  }
+
+  .specs-label {
+    width: auto;
+    min-width: 0;
+  }
+
+  .site-footer {
+    margin-top: 3.5rem;
+    padding: 2.5rem 0 1.5rem;
+  }
+}
+
+@media (max-width: 385px) {
+  .site-brand {
+    font-size: 0.9rem;
+  }
+
+  .site-brand-sub {
+    font-size: 0.78rem;
+  }
+
+  .brand-cursor {
+    margin-left: 4px;
+  }
+
+  .site-nav .nav-link {
+    font-size: 0.76rem;
+    padding: 0.35rem 0.35rem !important;
+  }
+
+  .site-nav .tag-link {
+    padding: 5px 8px;
+  }
+}
+
+/* ==========================================================================
    Print Stylesheet (Clean White Paper Output)
    ========================================================================== */
 @media print {
@@ -390,6 +528,7 @@ pre.code-body {
   .site-nav,
   .site-footer,
   aside,
+  .mobile-toc,
   .btn-sm-copy,
   .tag-link {
     display: none !important;

@@ -29,11 +29,11 @@
 
   <!-- Navigation -->
   <header class="site-nav sticky-top">
-    <div class="container py-3 d-flex justify-content-between align-items-center">
-      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none">
-        <span class="fw-bold fs-5 tracking-tight">amine asli</span>
-        <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
-        <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+    <div class="container py-2 py-md-3 d-flex justify-content-between align-items-center gap-2">
+      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none site-brand">
+        <span class="fw-bold tracking-tight">amine asli</span>
+        <span style="color: var(--accent-green);" class="mx-1 mx-sm-2 fw-bold">//</span>
+        <span class="site-brand-sub">notes</span>
         <span class="brand-cursor" aria-hidden="true"></span>
       </a>
 
@@ -42,8 +42,8 @@
         <a href="page.html" class="nav-link">About</a>
         <a href="https://github.com/amineasli" target="_blank" rel="noopener"
           class="nav-link d-none d-sm-inline-block">GitHub</a>
-        <a href="index.html" class="tag-link ms-2 d-none d-md-inline-block">
-          <i class="bi bi-arrow-left"></i> All Articles
+        <a href="index.html#search-anchor" class="tag-link ms-1 ms-md-2" aria-label="Search articles">
+          <i class="bi bi-search"></i><span class="d-none d-md-inline ms-1">Search</span>
         </a>
       </nav>
     </div>
@@ -51,13 +51,13 @@
 
   <!-- Post Body Layout -->
   <div class="container my-5">
-    <div class="row g-5">
+    <div class="row g-4 g-lg-5">
 
       <!-- Primary Reading Column -->
       <main class="col-lg-8">
 
         <header class="mb-4 pb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
-          <div class="d-flex gap-2 align-items-center mb-2" style="font-size: 0.8rem; color: var(--text-muted);">
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-2" style="font-size: 0.8rem; color: var(--text-muted);">
             <time datetime="2026-05-25">May 25, 2026</time>
             <span>&bull;</span>
             <span>6 min read</span>
@@ -76,6 +76,29 @@
             <a href="index.html?topic=oop" class="tag-link">#oop</a>
           </div>
         </header>
+
+        <!-- Mobile Table of Contents & Actions -->
+        <details class="card-panel p-3 mb-4 d-lg-none mobile-toc">
+          <summary class="d-flex justify-content-between align-items-center fw-bold text-white" style="font-size: 0.85rem;">
+            <span><i class="bi bi-list-ul me-2" style="color: var(--accent-green);"></i>Contents &amp; Actions</span>
+            <i class="bi bi-chevron-down mobile-toc-chevron" style="color: var(--text-muted);" aria-hidden="true"></i>
+          </summary>
+          <nav class="d-flex flex-column gap-1 mt-3 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+            <a href="#before-inheritance-trap" class="toc-item">1. Before: The Inheritance Trap</a>
+            <a href="#after-decorator-solution" class="toc-item">2. After: The Decorator Solution</a>
+            <a href="#java-implementation" class="toc-item">3. Java Implementation</a>
+            <a href="#wrapping-up" class="toc-item">4. Wrapping Up</a>
+          </nav>
+          <div class="d-flex flex-wrap gap-3 mt-3 pt-2 border-top" style="border-color: var(--border-subtle) !important; font-size: 0.8rem;">
+            <a href="https://gist.github.com/amineasli/b606d95f0f8669eed0b8374d3b90552a" target="_blank"
+              rel="noopener" class="text-white text-decoration-none">
+              <i class="bi bi-github"></i> View Full Gist
+            </a>
+            <a href="javascript:window.print()" class="text-white text-decoration-none">
+              <i class="bi bi-printer"></i> Print Clean Text
+            </a>
+          </div>
+        </details>
 
         <article class="article-prose">
           <p class="lead" style="color: #ffffff; font-size: 1.05rem;">
@@ -417,7 +440,7 @@ Basic Network Connection + Voice Calling + SMS Service + Ultra-Fast 5G Data</cod
         </article>
 
         <!-- Previous / Next Post Navigation -->
-        <nav class="card-panel p-3 my-5 d-flex justify-content-between align-items-center" style="font-size: 0.85rem;">
+        <nav class="card-panel p-3 my-5 d-flex flex-wrap justify-content-between align-items-center gap-2" style="font-size: 0.85rem;">
           <a href="from-tangled-logic-clean-code-strategy-pattern.html">&larr; From Tangled Logic to Clean Code</a>
           <a href="index.html">All Articles &rarr;</a>
         </nav>
@@ -487,7 +510,7 @@ Basic Network Connection + Voice Calling + SMS Service + Ultra-Fast 5G Data</cod
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-3 col-6">
+        <div class="col-lg-3 col-md-3 col-12 col-sm-6">
           <div class="footer-heading">Navigation</div>
           <a href="index.html" class="footer-link">Articles &amp; Feed</a>
           <a href="page.html" class="footer-link">About &amp; Environment</a>
@@ -495,7 +518,7 @@ Basic Network Connection + Voice Calling + SMS Service + Ultra-Fast 5G Data</cod
           <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="footer-link">GitHub Projects</a>
         </div>
 
-        <div class="col-lg-4 col-md-3 col-6">
+        <div class="col-lg-4 col-md-3 col-12 col-sm-6">
           <div class="footer-heading">Colophon</div>
           <p style="color: var(--text-muted); font-size: 0.8rem;" class="mb-2">
             Built with semantic HTML &amp; Bootstrap 5.3. Set in JetBrains Mono. Zero trackers, cookies, or remote

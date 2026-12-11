@@ -25,11 +25,11 @@
 
   <!-- Navigation -->
   <header class="site-nav sticky-top">
-    <div class="container py-3 d-flex justify-content-between align-items-center">
-      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none">
-        <span class="fw-bold fs-5 tracking-tight">amine asli</span>
-        <span style="color: var(--accent-green);" class="mx-2 fs-6 fw-bold">//</span>
-        <span style="color: var(--text-muted); font-size: 0.95rem;">notes</span>
+    <div class="container py-2 py-md-3 d-flex justify-content-between align-items-center gap-2">
+      <a href="index.html" class="d-flex align-items-center text-white text-decoration-none site-brand">
+        <span class="fw-bold tracking-tight">amine asli</span>
+        <span style="color: var(--accent-green);" class="mx-1 mx-sm-2 fw-bold">//</span>
+        <span class="site-brand-sub">notes</span>
         <span class="brand-cursor" aria-hidden="true"></span>
       </a>
 
@@ -37,6 +37,9 @@
         <a href="index.html" class="nav-link">Articles</a>
         <a href="page.html" class="nav-link active">About</a>
         <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="nav-link d-none d-sm-inline-block">GitHub</a>
+        <a href="index.html#search-anchor" class="tag-link ms-1 ms-md-2" aria-label="Search articles">
+          <i class="bi bi-search"></i><span class="d-none d-md-inline ms-1">Search</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -89,19 +92,19 @@
         <table class="table table-dark table-sm font-mono mb-0" style="border-color: var(--border-subtle); font-size: 0.85rem;">
           <tbody>
             <tr>
-              <td style="color: var(--text-muted); width: 220px;">Primary Workstation:</td>
+              <td class="specs-label">Primary Workstation:</td>
               <td class="text-white">AMD Ryzen 9 &bull; 64GB DDR5 ECC</td>
             </tr>
             <tr>
-              <td style="color: var(--text-muted);">Operating System:</td>
+              <td class="specs-label">Operating System:</td>
               <td class="text-white">Debian GNU/Linux &bull; Wayland Environment</td>
             </tr>
             <tr>
-              <td style="color: var(--text-muted);">Lab &amp; Benchmarking:</td>
+              <td class="specs-label">Lab &amp; Benchmarking:</td>
               <td class="text-white">Dual 10GbE SFP+ Testbed</td>
             </tr>
             <tr>
-              <td style="color: var(--text-muted);">Input &amp; Keyboard:</td>
+              <td class="specs-label">Input &amp; Keyboard:</td>
               <td class="text-white">Buckling Spring / Custom Mechanical</td>
             </tr>
           </tbody>
@@ -188,7 +191,7 @@
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-3 col-6">
+        <div class="col-lg-3 col-md-3 col-12 col-sm-6">
           <div class="footer-heading">Navigation</div>
           <a href="index.html" class="footer-link">Articles &amp; Feed</a>
           <a href="page.html" class="footer-link">About &amp; Environment</a>
@@ -196,7 +199,7 @@
           <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="footer-link">GitHub Projects</a>
         </div>
 
-        <div class="col-lg-4 col-md-3 col-6">
+        <div class="col-lg-4 col-md-3 col-12 col-sm-6">
           <div class="footer-heading">Colophon</div>
           <p style="color: var(--text-muted); font-size: 0.8rem;" class="mb-2">
             Built with semantic HTML &amp; Bootstrap 5.3. Set in JetBrains Mono. Zero trackers, cookies, or remote analytics.
