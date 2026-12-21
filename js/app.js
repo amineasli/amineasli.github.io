@@ -52,6 +52,38 @@ function initArticleFilters() {
 
   let activeCategory = 'all';
 
+  function cardMatchesTopic(card, topic) {
+    if (topic === 'all') return true;
+    const category = (card.getAttribute('data-category') || '').toLowerCase();
+    const tags = (card.getAttribute('data-tags') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    return category === topic || tags.includes(topic);
+  }
+
+  function syncTopicCounts() {
+    filterButtons.forEach((btn) => {
+      const cat = (btn.getAttribute('data-category') || '').toLowerCase();
+      if (cat === 'all') return;
+      const count = Array.from(articleCards).filter((card) => cardMatchesTopic(card, cat)).length;
+      btn.classList.toggle('d-none', count === 0);
+    });
+
+    const topicsContainer = document.getElementById('topics');
+    if (topicsContainer) {
+      topicsContainer.querySelectorAll('[data-filter-topic]').forEach((link) => {
+        const topic = (link.getAttribute('data-filter-topic') || '').toLowerCase();
+        const count = Array.from(articleCards).filter((card) => cardMatchesTopic(card, topic)).length;
+        const row = link.parentElement;
+        const countEl = row ? row.querySelector('.topic-count, span') : null;
+        if (countEl) {
+          countEl.textContent = String(count).padStart(2, '0');
+        }
+        if (row) {
+          row.classList.toggle('d-none', count === 0);
+        }
+      });
+    }
+  }
+
   function setActiveCategory(category) {
     activeCategory = category.toLowerCase();
     filterButtons.forEach((btn) => {
@@ -70,11 +102,14 @@ function initArticleFilters() {
       const tags = (card.getAttribute('data-tags') || '').toLowerCase();
       const category = (card.getAttribute('data-category') || '').toLowerCase();
 
-      const matchesQuery = !query || text.includes(query) || tags.includes(query);
-      const matchesCategory =
-        activeCategory === 'all' ||
-        category === activeCategory ||
-        tags.split(/\s+/).includes(activeCategory);
+      const matchesQuery =
+        !query ||
+        text.includes(query) ||
+        tags.includes(query) ||
+        tags.replace(/-/g, ' ').includes(query) ||
+        category.includes(query) ||
+        category.replace(/-/g, ' ').includes(query);
+      const matchesCategory = cardMatchesTopic(card, activeCategory);
 
       if (matchesQuery && matchesCategory) {
         card.style.display = '';
@@ -92,6 +127,8 @@ function initArticleFilters() {
       emptyStateEl.classList.toggle('d-none', visibleCount > 0);
     }
   }
+
+  syncTopicCounts();
 
   // Category filter buttons
   filterButtons.forEach((btn) => {
@@ -125,7 +162,7 @@ function initArticleFilters() {
     });
   }
 
-  // Support URL parameter ?topic=systems when navigating from other pages
+  // Support URL parameter ?topic=design-patterns when navigating from other pages
   const params = new URLSearchParams(window.location.search);
   const urlTopic = params.get('topic');
   if (urlTopic) {

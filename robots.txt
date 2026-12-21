@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amineasli.com/sitemap.xml
