@@ -10,7 +10,7 @@ Preserve the 1980s monochrome green-on-black aesthetic across every page:
 ## Required Layout Conventions (Mobile-First, `360px`+)
 
 ### 1. Compact Header (`.site-nav`)
-Every HTML page must use the compact `.site-brand` header with a visible Search icon on mobile. Set `class="nav-link active"` on `Articles` for `index.html` and all article pages, and on `About` for `page.html`:
+Every HTML page must use the compact `.site-brand` header with a visible Search icon on mobile. Set `class="nav-link active"` on `Articles` for `index.html` and all article pages, and on `About` for `about.html`:
 
 ```html
 <header class="site-nav sticky-top">
@@ -24,7 +24,7 @@ Every HTML page must use the compact `.site-brand` header with a visible Search 
 
     <nav class="d-flex gap-1 gap-md-2 align-items-center">
       <a href="index.html" class="nav-link active">Articles</a>
-      <a href="page.html" class="nav-link">About</a>
+      <a href="about.html" class="nav-link">About</a>
       <a href="https://github.com/amineasli" target="_blank" rel="noopener" class="nav-link d-none d-sm-inline-block">GitHub</a>
       <a href="index.html#search-anchor" class="tag-link ms-1 ms-md-2" aria-label="Search articles">
         <i class="bi bi-search"></i><span class="d-none d-md-inline ms-1">Search</span>
